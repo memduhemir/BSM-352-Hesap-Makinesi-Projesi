@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.MainPage"
+             Title="Hesap Makinesi"
+             BackgroundColor="#F5F5F5">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Aydınlık Tema Renkleri -->
+            <Color x:Key="BackgroundLight">#FFFFFF</Color>
+            <Color x:Key="TextLight">#212529</Color>
+            <Color x:Key="ButtonLight">#E9ECEF</Color>
+            <Color x:Key="ButtonTextLight">#212529</Color>
+            <Color x:Key="OperatorLight">#FF9500</Color>
+            <Color x:Key="OperatorTextLight">#FFFFFF</Color>
+            <Color x:Key="SidebarLight">#F8F9FA</Color>
+            <Color x:Key="FunctionLight">#6C757D</Color>
+
+            <!-- Karanlık Tema Renkleri -->
+            <Color x:Key="BackgroundDark">#1C1C1E</Color>
+            <Color x:Key="TextDark">#FFFFFF</Color>
+            <Color x:Key="ButtonDark">#505053</Color>
+            <Color x:Key="ButtonTextDark">#FFFFFF</Color>
+            <Color x:Key="OperatorDark">#FF9F0A</Color>
+            <Color x:Key="OperatorTextDark">#FFFFFF</Color>
+            <Color x:Key="SidebarDark">#2C2C2E</Color>
+            <Color x:Key="FunctionDark">#6C757D</Color>
+
+            <!-- Ortak Renkler -->
+            <Color x:Key="GrayButton">#A5A5A5</Color>
+            <Color x:Key="SecondaryText">#6C757D</Color>
+            <Color x:Key="DarkGrayButton">#A5A5A5</Color>
+            <Color x:Key="SecondarText">#6C757D</Color>
+
+            <!-- Butonların Özellikleri -->
+            <Style x:Key="BaseButton" TargetType="Button">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Margin" Value="5" />
+                <Setter Property="FontAttributes" Value="None" />
+            </Style>
+
+            <Style x:Key="NumberButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="FontSize" Value="28" />
+            </Style>
+
+            <Style x:Key="OperatorButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="FontSize" Value="32" />
+            </Style>
+
+            <Style x:Key="FunctionButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="FontSize" Value="18" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid ColumnDefinitions="200,*">
+        <!-- Yan Panel -->
+        <VerticalStackLayout Grid.Column="0" BackgroundColor="{StaticResource SidebarLight}" 
+                           Padding="20" Spacing="10">
+            <Label Text="Hesap Makinesi" FontSize="20" FontAttributes="Bold" 
+                   TextColor="{StaticResource TextLight}" Margin="0,0,0,20"/>
+            <RadioButton x:Name="StandardTab" Content="Standart" IsChecked="True" 
+                       CheckedChanged="OnTabChanged" FontSize="16" TextColor="{StaticResource TextLight}"/>
+            <RadioButton x:Name="ScientificTab" Content="Bilimsel" 
+                       CheckedChanged="OnTabChanged" FontSize="16" TextColor="{StaticResource TextLight}"/>
+        </VerticalStackLayout>
+
+        <!-- Ana Tema İçeriği -->
+        <Grid Grid.Column="1" BackgroundColor="{StaticResource BackgroundLight}">
+
+            <!-- Standart Hesap Makinesi  -->
+            <Grid x:Name="StandardCalculatorGrid" IsVisible="True" RowDefinitions="Auto,*" Padding="20">
+                <!-- Ekran Dizaynı -->
+                <VerticalStackLayout Spacing="10" Margin="0,20,0,30">
+                    <HorizontalStackLayout HorizontalOptions="End">
+                        <Button x:Name="ThemeToggleButton" Text="🌙" WidthRequest="50" HeightRequest="50" 
+                               CornerRadius="25" FontSize="20" BackgroundColor="Transparent"
+                               TextColor="{StaticResource TextLight}" Clicked="OnThemeToggleClicked" />
+                    </HorizontalStackLayout>
+                    <Label x:Name="StandardLabel" Text="" FontSize="20" TextColor="{StaticResource SecondaryText}"
+                           HorizontalTextAlignment="End" Margin="0,0,10,0"/>
+                    <Entry x:Name="StandardEntry" Text="0" FontSize="56" FontAttributes="Bold"
+                           BackgroundColor="Transparent" TextColor="{StaticResource TextLight}"
+                           HorizontalTextAlignment="End" IsReadOnly="True" Margin="0,0,10,0"/>
+                </VerticalStackLayout>
+
+                <!-- Butonlar -->
+                <Grid x:Name="StandardButtonGrid" Grid.Row="1" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*,*" RowSpacing="8" ColumnSpacing="8">
+                    <!-- Üst Sıra -->
+                    <Button Text="AC" Grid.Row="0" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource GrayButton}" TextColor="White" Clicked="OnACButtonClicked"/>
+                    <Button Text="±" Grid.Row="0" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource GrayButton}" TextColor="White" Clicked="OnPlusMinusButtonClicked"/>
+                    <Button Text="%" Grid.Row="0" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource GrayButton}" TextColor="White" Clicked="OnPercentButtonClicked"/>
+                    <Button Text="÷" Grid.Row="0" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+
+                    <!-- 1.Sıra -->
+                    <Button Text="7" Grid.Row="1" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="8" Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="9" Grid.Row="1" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="×" Grid.Row="1" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+
+                    <!-- 2.Sıra -->
+                    <Button Text="4" Grid.Row="2" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="5" Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="6" Grid.Row="2" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="-" Grid.Row="2" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+
+                    <!-- 3.Sıra -->
+                    <Button Text="1" Grid.Row="3" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="2" Grid.Row="3" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="3" Grid.Row="3" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="+" Grid.Row="3" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+
+                    <!-- 4.Sıra -->
+                    <Button Text="0" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="." Grid.Row="4" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnDecimalButtonClicked"/>
+                    <Button Text="=" Grid.Row="4" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnEqualsButtonClicked"/>
+                </Grid>
+            </Grid>
+
+            <!-- Bilimsel Hesap Makinesi -->
+            <Grid x:Name="ScientificCalculatorGrid" IsVisible="False" RowDefinitions="Auto,*" Padding="20">
+                <!-- Ana Tema -->
+                <VerticalStackLayout Spacing="10" Margin="0,20,0,30">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                            <RadioButton x:Name="DegreeRadio" Content="Deg" IsChecked="True" 
+                                       CheckedChanged="OnAngleModeChanged" FontSize="14" TextColor="{StaticResource TextLight}"/>
+                            <RadioButton x:Name="RadianRadio" Content="Rad" 
+                                       CheckedChanged="OnAngleModeChanged" FontSize="14" TextColor="{StaticResource TextLight}"/>
+                        </HorizontalStackLayout>
+                        <Button x:Name="ScientificThemeToggleButton" Grid.Column="1" Text="🌙" WidthRequest="50" 
+                               HeightRequest="50" CornerRadius="25" FontSize="20" BackgroundColor="Transparent"
+                               TextColor="{StaticResource TextLight}" Clicked="OnThemeToggleClicked" />
+                    </Grid>
+                    <Label x:Name="ScientificLabel" Text="" FontSize="20" TextColor="{StaticResource SecondaryText}"
+                           HorizontalTextAlignment="End" Margin="0,0,10,0"/>
+                    <Entry x:Name="ScientificEntry" Text="0" FontSize="56" FontAttributes="Bold"
+                           BackgroundColor="Transparent" TextColor="{StaticResource TextLight}"
+                           HorizontalTextAlignment="End" IsReadOnly="True" Margin="0,0,10,0"/>
+                </VerticalStackLayout>
+
+                <!-- Butonlar -->
+                <Grid x:Name="ScientificButtonGrid" Grid.Row="1" RowDefinitions="*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*" RowSpacing="8" ColumnSpacing="8">
+                    <!-- Üst Sıra -->
+                    <Button Text="sin" Grid.Row="0" Grid.Column="0" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+                    <Button Text="cos" Grid.Row="0" Grid.Column="1" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+                    <Button Text="tan" Grid.Row="0" Grid.Column="2" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+                    <Button Text="√" Grid.Row="0" Grid.Column="3" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+                    <Button Text="x²" Grid.Row="0" Grid.Column="4" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+
+                    <!-- 1.Sıra -->
+                    <Button Text="AC" Grid.Row="1" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource GrayButton}" TextColor="White" Clicked="OnACButtonClicked"/>
+                    <Button Text="±" Grid.Row="1" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource GrayButton}" TextColor="White" Clicked="OnPlusMinusButtonClicked"/>
+                    <Button Text="%" Grid.Row="1" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource GrayButton}" TextColor="White" Clicked="OnPercentButtonClicked"/>
+                    <Button Text="÷" Grid.Row="1" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+                    <Button Text="x^y" Grid.Row="1" Grid.Column="4" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+
+                    <!-- 2.Sıra -->
+                    <Button Text="7" Grid.Row="2" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="8" Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="9" Grid.Row="2" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="×" Grid.Row="2" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+                    <Button Text="log" Grid.Row="2" Grid.Column="4" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+
+                    <!-- 3.Sıra -->
+                    <Button Text="4" Grid.Row="3" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="5" Grid.Row="3" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="6" Grid.Row="3" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="-" Grid.Row="3" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+                    <Button Text="ln" Grid.Row="3" Grid.Column="4" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+
+                    <!-- 4.Sıra -->
+                    <Button Text="1" Grid.Row="4" Grid.Column="0" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="2" Grid.Row="4" Grid.Column="1" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="3" Grid.Row="4" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="+" Grid.Row="4" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnOperatorButtonClicked"/>
+                    <Button Text="π" Grid.Row="4" Grid.Column="4" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+
+                    <!-- 5.Sıra -->
+                    <Button Text="0" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnNumberButtonClicked"/>
+                    <Button Text="." Grid.Row="5" Grid.Column="2" Style="{StaticResource NumberButton}"
+                           BackgroundColor="{StaticResource ButtonLight}" TextColor="{StaticResource ButtonTextLight}"
+                           Clicked="OnDecimalButtonClicked"/>
+                    <Button Text="=" Grid.Row="5" Grid.Column="3" Style="{StaticResource OperatorButton}"
+                           BackgroundColor="{StaticResource OperatorLight}" TextColor="{StaticResource OperatorTextLight}" 
+                           Clicked="OnEqualsButtonClicked"/>
+                    <Button Text="!" Grid.Row="5" Grid.Column="4" Style="{StaticResource FunctionButton}"
+                           BackgroundColor="{StaticResource FunctionLight}" TextColor="White"
+                           Clicked="OnFunctionButtonClicked"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
